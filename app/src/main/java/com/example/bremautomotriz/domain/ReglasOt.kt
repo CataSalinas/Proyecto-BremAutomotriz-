@@ -15,7 +15,7 @@ object ReglasOt {
         rol in setOf(Rol.ADMIN, Rol.JEFE) && siguiente(estado) != null
 
     fun puedeAnular(estado: String, rol: String?): Boolean =
-        rol in setOf(Rol.ADMIN, Rol.JEFE) && estado !in finales
+        rol == Rol.ADMIN && estado !in finales
 
     fun puedeEditar(estado: String): Boolean = estado !in finales
 
