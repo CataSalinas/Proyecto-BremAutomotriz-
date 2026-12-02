@@ -125,7 +125,8 @@ class DomainTest {
         val sinLineas = ResumenOt.texto(orden, emptyList(), 1900, 11900)
         assertTrue(sinLineas.contains("Sin trabajos ni repuestos registrados."))
         assertTrue(sinLineas.contains("Orden de trabajo N° 7"))
-        assertTrue(sinLineas.contains("IVA (19%)"))
+        assertTrue(sinLineas.contains("Total: $11.900"))
+        assertTrue(sinLineas.contains("El IVA de esta boleta es $1.900"))
 
         val conLineas = ResumenOt.texto(
             orden.copy(porcentajeIva = 19.0),
@@ -133,8 +134,12 @@ class DomainTest {
             1900,
             11900
         )
-        assertTrue(conLineas.contains("IVA (19%)"))
-        assertTrue(conLineas.contains("Mano de obra: Mano de obra"))
-        assertTrue(conLineas.contains("Total:"))
+        assertTrue(conLineas.contains("- Mano de obra: $10.000"))
+        assertTrue(conLineas.contains("Total: $11.900"))
+        assertTrue(conLineas.contains("El IVA de esta boleta es $1.900"))
+
+        val verificacion = ResumenOt.texto(orden, emptyList(), 15104, 94600)
+        assertTrue(verificacion.contains("Total: $94.600"))
+        assertTrue(verificacion.contains("El IVA de esta boleta es $15.104"))
     }
 }

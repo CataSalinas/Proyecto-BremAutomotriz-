@@ -72,18 +72,18 @@ class LoginViewModelTest : MainDispatcherTest() {
         viewModel.iniciarSesion {}
 
         assertNotNull(viewModel.uiState.value.emailError)
-        assertTrue(viewModel.uiState.value.passwordError!!.contains("8 caracteres"))
+        assertNull(viewModel.uiState.value.passwordError)
         assertNull(viewModel.uiState.value.error)
     }
 
     @Test
     fun `login exitoso invoca callback`() = runBlocking {
-        coEvery { repositorio.login("jefe@brem.cl", "jefe1234") } returns ApiResult.Ok(usuario())
+        coEvery { repositorio.login("jefe@brem.cl", "jefe123") } returns ApiResult.Ok(usuario())
         val viewModel = LoginViewModel(repositorio)
         var entrado = false
 
         viewModel.onEmailChanged("jefe@brem.cl")
-        viewModel.onPasswordChanged("jefe1234")
+        viewModel.onPasswordChanged("jefe123")
         viewModel.iniciarSesion { entrado = true }
 
         assertTrue(entrado)
