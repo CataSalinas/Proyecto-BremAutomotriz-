@@ -36,7 +36,7 @@ class LoginViewModel(private val repositorio: AuthRepository) : ViewModel() {
     fun iniciarSesion(onExito: () -> Unit) {
         val estado = _uiState.value
         val emailError = Validadores.email(estado.email)
-        val passwordError = Validadores.password(estado.password)
+        val passwordError = Validadores.passwordLogin(estado.password)
         if (emailError != null || passwordError != null) {
             _uiState.update { it.copy(emailError = emailError, passwordError = passwordError) }
             return

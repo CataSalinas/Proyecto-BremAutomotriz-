@@ -10,8 +10,12 @@ object Validadores {
         else -> null
     }
 
-    fun password(valor: String): String? = when {
+    fun passwordLogin(valor: String): String? = when {
         valor.isBlank() -> "Ingresa tu contraseña."
+        else -> null
+    }
+
+    fun password(valor: String): String? = passwordLogin(valor) ?: when {
         valor.length < 8 -> "La contraseña debe tener al menos 8 caracteres."
         else -> null
     }
