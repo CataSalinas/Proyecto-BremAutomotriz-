@@ -10,10 +10,9 @@ object ResumenOt {
             "Sin trabajos ni repuestos registrados."
         } else {
             lineas.joinToString("\n") {
-                "- ${Textos.tipoLinea(it.tipo)}: ${it.descripcion} (${Textos.pesos(it.cobrado)})"
+                "- ${it.descripcion}: ${Textos.pesos(it.cobrado)}"
             }
         }
-        val porcentaje = orden.porcentajeIva?.let { String.format("%,.0f", it) } ?: "19"
 
         return buildString {
             appendLine("BREM Automotriz")
@@ -27,9 +26,8 @@ object ResumenOt {
             appendLine()
             appendLine("Detalle:")
             appendLine(detalle)
-            appendLine()
-            appendLine("IVA ($porcentaje%): ${Textos.pesos(iva)}")
-            append("Total: ${Textos.pesos(total)}")
+            appendLine("Total: ${Textos.pesos(total)}")
+            append("El IVA de esta boleta es ${Textos.pesos(iva)}")
         }
     }
 }
