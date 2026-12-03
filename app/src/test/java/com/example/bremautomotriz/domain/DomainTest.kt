@@ -25,7 +25,9 @@ class DomainTest {
         assertFalse(ReglasOt.puedeAvanzar(EstadoOt.PENDIENTE, "MECANICO"))
         assertFalse(ReglasOt.puedeAvanzar(EstadoOt.PENDIENTE, null))
 
-        assertTrue(ReglasOt.puedeAnular(EstadoOt.EN_PROCESO, Rol.JEFE))
+        assertTrue(ReglasOt.puedeAnular(EstadoOt.EN_PROCESO, Rol.ADMIN))
+        assertFalse(ReglasOt.puedeAnular(EstadoOt.EN_PROCESO, Rol.JEFE))
+        assertFalse(ReglasOt.puedeAnular(EstadoOt.PENDIENTE, Rol.JEFE))
         assertFalse(ReglasOt.puedeAnular(EstadoOt.ANULADA, Rol.ADMIN))
         assertFalse(ReglasOt.puedeAnular(EstadoOt.PENDIENTE, null))
 
